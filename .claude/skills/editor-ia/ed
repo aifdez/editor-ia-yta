@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Lanzador del Editor IA: ejecuta un paso con el Python del editor, igual en Mac, Linux y Windows (Git Bash, que es
+# la terminal que usa Claude Code en Windows).
+#   .claude/skills/editor-ia/ed <paso> [opciones]      p. ej.  ed transcribe_gemini --project videos/mi-video
+# Antes de que exista el entorno de Python solo tiene sentido «ed preflight --fix», que lo crea.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+paso="${1:-}"
+if [ -z "$paso" ]; then
+  echo "uso: ed <paso> [opciones]"
+  echo "pasos: $(cd "$DIR/scripts" && ls *.py | sed 's/\.py$//' | tr '\n' ' ')"
+  exit 2
+fi
+shift
+script="$DIR/scripts/${paso%.py}.py"
+[ -f "$script" ] || { echo "No existe el paso «$paso»." >&2; exit 2; }
+
+V="$HOME/.venvs/recut"
+PY=""
+if [ -x "$V/bin/python" ]; then PY="$V/bin/python"
+elif [ -x "$V/Scripts/python.exe" ]; then PY="$V/Scripts/python.exe"
+fi
+if [ -z "$PY" ]; then
+  # todavía no hay entorno: con uv se consigue un Python 3.12 sin instalar nada a mano (Windows no trae Python)
+  UV="$(command -v uv 2>/dev/null)"
+  for c in "$HOME/.local/bin/uv" "$HOME/.local/bin/uv.exe" "$HOME/.cargo/bin/uv" "$HOME/.cargo/bin/uv.exe"; do
+    [ -z "$UV" ] && [ -x "$c" ] && UV="$c"
+  done
+  if [ -n "$UV" ]; then exec "$UV" run --no-project --python 3.12 python "$script" "$@"; fi
+  for c in python3 python py; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys; sys.exit(sys.version_info < (3, 9))" 2>/dev/null; then
+      exec "$c" "$script" "$@"
+    fi
+  done
+  echo "No hay Python ni uv todavía. En /instalar se instala uv (y con él Python)." >&2
+  exit 1
+fi
+exec "$PY" "$script" "$@"

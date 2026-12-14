@@ -1,0 +1,39 @@
+{
+  "master": "raw/NOMBRE_VIDEO/Pantalla_audio.mp4",
+  "cameras": [
+    {
+      "file": "raw/NOMBRE_VIDEO/camara_1.mp4"
+    },
+    {
+      "file": "raw/NOMBRE_VIDEO/camara_2.mp4"
+    }
+  ],
+  "fps": [
+    30000,
+    1001
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "language": "es",
+  "tight_tail": {
+    "silence_db": -50,
+    "gap": 0.03,
+    "keep": 0.03,
+    "search": 0.35
+  },
+  "_notes": {
+    "tight_tail": "REGLAS-EDICION §3: corta 30 ms tras el primer silencio real después de la última palabra (que no se vea al ponente mirar la pantalla)",
+    "audio_master": "30-nov-2026 (REGLAS-EDICION §2): la voz del bruto NO se trata. No añadas audio_master: sin filtros, compresor, −14 LUFS ni mono doble. Si la voz va por un solo canal, se entrega así y se avisa en el LEEME.",
+    "tighten": "30-nov-2026 (un cliente: «se dejaron respiraciones»): breath_as_pause trata como pausa todo lo que no es palabra (las respiraciones tienen energía y el umbral de silencio no las veía); un hueco con respiración solo se quita si dura ≥ breath_min_pause (0,9 s): cada quita es un salto de cámara. Revisar qa/qa_media.py (BREATH, CUTWORD) y escuchar los dudosos antes de componer."
+  },
+  "tighten": {
+    "min_pause": 0.5,
+    "keep_tail": 0.13,
+    "keep_head": 0.08,
+    "drop_wordless": true,
+    "breath_as_pause": true,
+    "breath_min_pause": 0.9
+  }
+}

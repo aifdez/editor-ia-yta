@@ -1,0 +1,16 @@
+# Clave
+.env
+
+# Grabaciones, montajes y entregas (pesan GB: guárdalos en Drive o en un disco)
+raw/*
+!raw/.gitkeep
+entregas/*
+!entregas/.gitkeep
+videos/*
+!videos/.gitkeep
+
+# Sistema
+.DS_Store
+__pycache__/
+node_modules/
+.hyperframes/

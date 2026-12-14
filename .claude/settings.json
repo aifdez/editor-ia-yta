@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.claude/skills/editor-ia/ed *)",
+      "Bash(./.claude/skills/editor-ia/ed *)",
+      "Bash(bash .claude/skills/editor-ia/ed *)",
+      "Bash(npx hyperframes *)",
+      "Bash(npx --yes hyperframes*)",
+      "Bash(npx -y hyperframes*)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(ls *)",
+      "Bash(open *)",
+      "Bash(start *)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_ayuda": "Colores en hex. subtitulos.activar: quemar subtítulos en el vídeo (en vídeo largo lo normal es no, y subir el .srt a YouTube). posicion = altura (0 arriba, 1 abajo). zooms.escala 1.08 = 8 %.",
+  "color_acento": "#FFD23F",
+  "color_texto": "#FFFFFF",
+  "fuente": "Montserrat",
+  "subtitulos": {
+    "activar": false,
+    "mayusculas": false
+  },
+  "zooms": {
+    "activar": true,
+    "escala": 1.08
+  }
+}
